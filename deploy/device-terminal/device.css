@@ -1,0 +1,7 @@
+*{box-sizing:border-box}html,body{height:100%;margin:0;overscroll-behavior:none}body{display:flex;flex-direction:column;color:#17251e;background:white;font:15px/1.5 system-ui,sans-serif}header{display:flex;gap:.7rem;align-items:center;border-bottom:1px solid #d7e0dc;padding:.65rem .9rem}header span{color:#596861}header button{margin-left:auto}form{display:grid;gap:.55rem;padding:1rem;max-width:32rem}form p,#status{color:#4a5c53;font-size:.9rem;margin:.1rem 0 .6rem}input{min-width:0;padding:.4rem}button{cursor:pointer;padding:.4rem .75rem}form button{justify-self:start}#status{padding:0 .9rem;overflow-wrap:anywhere}main{padding:8px;flex:1;min-height:0;overflow:hidden;touch-action:none;overscroll-behavior:none}.xterm,.xterm *{touch-action:none;overscroll-behavior:none}[hidden]{display:none!important}
+#enroll { padding:.85rem 1rem; border-bottom:1px solid #d7e0dc; }
+#enrolled { display:grid; gap:.45rem; max-width:32rem; }
+#enrolled textarea { width:100%; font:12px/1.4 monospace; overflow-wrap:anywhere; }
+#enrolled small { overflow-wrap:anywhere; } #enrolled button{justify-self:start}
+.xterm .xterm-screen { clip-path:inset(0); }
+.xterm .xterm-rows { will-change:transform; }

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ko" data-roost-app>
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+  <meta name="theme-color" content="#294e3d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/style.css?v=20261105.1">
+<link rel="stylesheet" href="/desk-settings.css">
+<link rel="stylesheet" href="/ws-view.css">
+<link rel="stylesheet" href="/study-split.css">
+<link rel="stylesheet" href="/study-workspace.css">
+<link rel="stylesheet" href="/workspace-drawer.css">
+<link rel="stylesheet" href="/desk-extras.css">
+<link rel="stylesheet" href="/spaces-library.css">
+<link rel="stylesheet" href="/desk-knowledge.css">
+<link rel="stylesheet" href="/harness-manager.css?v=panel2">
+<link rel="stylesheet" href="/chat-cards.css">
+<link rel="stylesheet" href="/answer-format.css">
+<link rel="stylesheet" href="/sidebar-dock.css">
+<link rel="stylesheet" href="/control-icons.css">
+<link rel="stylesheet" href="/work-panel.css?v=classroom-mark1">
+<link rel="stylesheet" href="/work-browser.css">
+<link rel="stylesheet" href="/plugin-page.css">
+<link rel="stylesheet" href="/desk-basics.css">
+<link rel="stylesheet" href="/file-controls.css">
+<link rel="stylesheet" href="/work-display.css">
+<link rel="stylesheet" href="/mode-nav.css?v=app-agent1">
+<link rel="stylesheet" href="/side-width.css">
+<link rel="stylesheet" href="/answer-code.css">
+<link rel="stylesheet" href="/ws-match.css">
+<link rel="stylesheet" href="/theme.css?v=panel2">
+<link rel="stylesheet" href="/terminal-vendor/xterm.css">
+<link rel="stylesheet" href="/sidebar-actions.css">
+<link rel="stylesheet" href="/bot-sidebar.css">
+<link rel="stylesheet" href="/interaction.css?v=picker-type3">
+  <title>Roost</title><link rel="manifest" href="/manifest.json"><link rel="icon" href="/app-icon.svg?v=e1ce326e28" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=233f80f74e">
+<script defer src="/ws-icons.js"></script><script defer src="/ws-view.js"></script><script defer src="/desk-settings.js"></script></head>
+<body>
+<script defer src="/sent-images.js"></script><script defer src="/workflow-status.js"></script><link rel="stylesheet" href="/workflow-status.css"><script defer src="/study-workspace.js?v=rail-shell1"></script>
+<script defer src="/workspace-drawer.js"></script><script defer src="/desk-extras.js?v=compact-picks1"></script><script defer src="/spaces-library.js"></script><script defer src="/desk-knowledge.js"></script>
+<dialog id="workspace-drawer" autofocus aria-labelledby="drawer-name"><div class="drawer-layout"><header><strong id="drawer-name">에이전트</strong><button type="button" data-dismiss aria-label="메뉴 닫기">×</button></header><nav aria-label="에이전트 도구"></nav><footer><button type="button" data-new>＋ 새 대화</button><button type="button" data-settings aria-label="에이전트 설정">⚙</button></footer></div></dialog>
+<nav class="workspace-switch app-rail" aria-label="작업 공간">
+  <button type="button" class="sa-toggle" aria-controls="sa-body" aria-expanded="false" aria-label="에이전트 열기" title="에이전트"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button>
+  <a href="#agent" aria-label="에이전트" title="에이전트"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 3V6a2 2 0 0 1 2-2Z"/></svg></a>
+  <a href="#space" aria-label="스페이스" title="스페이스"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></a>
+  <a data-space-app="classroom" href="#classroom" aria-label="강의실" title="강의실"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></svg></a>
+  <a data-space-app="harness-manager" href="#harness" aria-label="하네스 관리" title="하네스 관리"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v5m0 4v9M12 3v11m0 4v3M19 3v7m0 4v7"/><rect x="3" y="8" width="4" height="4" rx="1"/><rect x="10" y="14" width="4" height="4" rx="1"/><rect x="17" y="10" width="4" height="4" rx="1"/></svg></a>
+  <a data-space-app="bots" href="#bots" aria-label="봇" title="봇"></a>
+</nav>
+<header class="app-topbar"><span class="space-app-name" hidden>강의실</span><button id="open-ai-chat" class="codex-toggle" type="button" aria-label="Codex 대화 열기" title="Codex 대화 열기 / 닫기" aria-controls="ai-chat-panel" aria-expanded="false" disabled><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="17" rx="5" stroke="currentColor" stroke-width="1.6"/><path d="m7 8 4 4-4 4m6 0h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></header>
+<dialog id="personal-library" aria-label="개인 도구">
+  <header><h2>개인 도구</h2><button type="button" data-close-personal aria-label="닫기">×</button></header>
+  <nav aria-label="개인 도구 선택"><button data-view="apps">내 앱</button><button data-view="memory">개인 메모리</button><button data-view="terminal">터미널</button></nav>
+  <section></section><small role="status"></small>
+</dialog>
+<dialog id="personal-viewer"><header><strong></strong><a target="_blank" rel="noopener noreferrer">새 창에서 열기</a><button type="button" data-close-personal aria-label="닫기">×</button></header></dialog>
+<aside id="space-agent" aria-label="에이전트">
+  <div class="sa-grip" role="separator" tabindex="0" aria-orientation="vertical" aria-label="에이전트 너비" aria-controls="sa-body"></div>
+
+  <section id="sa-body">
+    <header><strong>에이전트</strong></header>
+    <div class="sa-log" role="log" aria-label="에이전트 대화"></div>
+    <p role="status"></p>
+    <form class="sa-compose">
+      <textarea required maxlength="3000" rows="1" aria-label="에이전트에게 보낼 메시지" placeholder="에이전트에게 물어보세요"></textarea>
+      <div class="sa-files" hidden><span></span><button type="button" aria-label="첨부 비우기">×</button></div>
+      <footer>
+        <label class="sa-clip" title="파일·사진 첨부">＋<input type="file" multiple aria-label="파일·사진 첨부" accept="image/*,.pdf,.txt,.md,.csv,.docx,.pptx"></label>
+        <select data-model aria-label="답변 모델"><option value="">설정 따르기</option></select>
+        <select data-effort aria-label="사고 수준" hidden></select>
+        <button type="submit" class="primary" aria-label="질문 보내기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+      </footer>
+    </form>
+  </section>
+</aside>
+<script defer src="/sidebar-width-drag.js?v=detent7"></script><script defer src="/space-agent.js?v=app-agent2"></script>
+<main id="space-desktop" aria-label="스페이스" hidden>
+  <a class="space-app" href="#harness" id="harness-app"><span class="hm-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>하네스 관리</span></a>
+  <a class="space-app" id="classroom-app" href="#classroom"><svg class="space-classroom-mark" aria-hidden="true" viewBox="0 0 192 192">
+    <defs>
+      <filter id="classroom-paper" color-interpolation-filters="sRGB">
+        <!-- Key out the original deep green tile and keep the original artwork. -->
+        <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  5 0 0 0 -0.81"/>
+        <feComposite in="SourceGraphic" operator="in"/>
+      </filter>
+    </defs>
+    <rect width="192" height="192" rx="40" fill="var(--theme-selected,#dce7f3)"/>
+    <image href="/classroom-icon.png" width="192" height="192" filter="url(#classroom-paper)"/>
+  </svg><span>강의실</span></a>
+  <a class="space-app" id="bots-app" href="#bots"><span class="space-bot-mark" aria-hidden="true"></span><span>봇</span></a>
+</main>
+<main hidden id="harness-manager" aria-labelledby="harness-title">
+  <header><span class="hm-icon" aria-hidden="true"><i></i><i></i><i></i></span><h2 id="harness-title">하네스 관리</h2><button type="button" aria-label="닫기" data-harness-close>×</button></header>
+  <nav aria-label="관리 항목"></nav>
+  <div class="hm-pane"><h3></h3><section data-content></section><div data-plugins hidden></div><small role="status"></small></div>
+</main>
+<script defer src="/harness-manager.js"></script>
+<section class="shell" hidden aria-label="강의실"><iframe title="강의실" id="classroom-frame" style="width:100%;height:100%;border:0"></iframe></section>
+<button hidden id="open-chatgpt"></button><button hidden id="install-app"></button>
+<dialog id="install-dialog"><div class="dialog-head"><h2>Roost 앱 설치</h2><button type="button" id="close-install" aria-label="닫기">×</button></div><p>홈 화면에서 Roost를 바로 열 수 있습니다. 같은 서버 주소로 접속하면 폰과 태블릿에서 자료와 기록을 함께 사용합니다.</p><ul><li><strong>Android 폰·태블릿:</strong> Chrome에서 주소 열기 → 메뉴(⋮) → 앱 설치 또는 홈 화면에 추가.</li><li><strong>iPhone·iPad:</strong> Safari에서 주소 열기 → 공유 → 홈 화면에 추가.</li><li><strong>PC:</strong> Chrome·Edge의 주소창 설치 버튼 또는 메뉴의 앱 설치.</li></ul><p class="subtle">PC가 꺼져 있어도 사용하려면 공개 HTTPS 서버에 배포해야 합니다. 지금 127.0.0.1 주소는 이 PC 안에서만 사용할 수 있습니다. 자료 열기와 AI 작업에는 인터넷 연결이 필요합니다.</p></dialog>
+<dialog id="chatgpt-dialog" aria-labelledby="chatgpt-heading">
+  <header class="provider-header">
+    <h2 id="chatgpt-heading">프로바이더 관리</h2>
+    <button type="button" id="chatgpt-close" aria-label="닫기">×</button>
+  </header>
+  <div class="provider-body">
+    <section class="provider-card" aria-labelledby="provider-name">
+      <div class="provider-summary">
+        <span class="provider-symbol" aria-hidden="true">Pi</span>
+        <div><h3 id="provider-name">ChatGPT</h3><small>Pi · 구독 계정</small></div>
+        <span class="provider-state" id="provider-state" data-state="waiting">확인 중</span>
+      </div>
+      <div class="provider-controls">
+        <button type="button" id="chatgpt-refresh">연결 확인</button>
+        <button type="button" id="open-usage">사용 기록</button>
+        <a href="https://chatgpt.com/#settings/Usage" target="_blank" rel="noopener noreferrer">구독 사용량 ↗</a>
+      </div>
+    </section>
+    <section class="provider-extensions" aria-labelledby="provider-extra-heading">
+      <header>
+        <h3 id="provider-extra-heading">에이전트 프로바이더</h3>
+        <button type="button" id="provider-add" aria-controls="provider-list" aria-expanded="false">＋ 추가</button>
+      </header>
+      <div id="provider-list" aria-live="polite"></div>
+    </section>
+    <div class="provider-chat-settings" hidden><button type="button" id="provider-chat-model">에이전트 기본 모델 설정 <span aria-hidden="true">›</span></button></div>
+  </div>
+  <footer class="provider-footer">
+    <p id="chatgpt-message" role="status"></p>
+    
+  </footer>
+</dialog>
+
+
+<script src="/app-chatgpt.js?v=split-20261205" defer></script>
+
+<script src="/app-install.js?v=20261105.1" defer></script><script src="/pull-refresh.js" defer></script>
+<script defer src="/chat-cards.js"></script><script defer src="/figure-ui.js"></script><script defer src="/markdown-it.min.js"></script><script defer src="/katex.min.js"></script><script defer src="/answer-format.js"></script><script defer src="/graph-focus.js"></script><script defer src="/sidebar-dock.js?v=shared-bot4"></script><script defer src="/split-drag.js"></script><script defer src="/space-desktop.js?v=rail-order1"></script><script defer src="/personal-space.js?v=clean-compose2"></script><script defer src="/control-icons.js"></script><script defer src="/work-panel.js"></script><script defer src="/practice-code.js"></script><script defer src="/work-browser.js"></script><script defer src="/plugin-page.js"></script><script defer src="/file-controls.js"></script><script defer src="/desk-basics.js"></script><script defer src="/work-display.js"></script><script defer src="/mode-nav.js?v=app-agent2"></script><script defer src="/side-width.js?v=detent3"></script><script defer src="/answer-code.js"></script><script defer src="/terminal-vendor/xterm.js"></script><script defer src="/terminal-vendor/addon-fit.js"></script><script defer src="/sidebar-actions.js"></script><script defer src="/workspace-terminals.js"></script><script defer src="/ds-bot-characters/characters.js"></script><script defer src="/bot-roster-touch.js"></script><script defer src="/bot-sidebar.js?v=rail-apps1"></script></body></html>

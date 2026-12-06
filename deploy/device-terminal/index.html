@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>강의여백 · 기기 SSH</title><link rel="stylesheet" href="vendor/xterm.css"><link rel="stylesheet" href="device.css"></head>
+<body><header><strong>PowerShell</strong><span id="ssh-user">SSH</span><button id="disconnect" hidden>연결 종료</button></header>
+<section id="enroll" aria-label="이 브라우저의 기기 키">
+<button type="button" id="createkey" disabled>이 기기 키 만들기</button>
+<div id="enrolled" hidden><label for="pubkey">서버 등록용 공개 키</label><textarea id="pubkey" rows="2" readonly></textarea><small id="fingerprint"></small>
+<button type="button" id="copykey">공개 키 복사</button>
+<button type="button" id="usekey" disabled>이 기기 키로 PowerShell 열기</button></div>
+</section>
+<form id="signin"><label for="key">기존 SSH 개인 키 파일로 접속</label><input type="file" id="key" required>
+<p>Windows에 공개 키가 등록된 파일을 선택하세요. 개인 키는 이 브라우저에서 인증 서명에만 사용합니다.</p>
+<label for="passphrase">키 암호 (설정한 경우)</label><input id="passphrase" type="password" autocomplete="off">
+<button type="submit" id="connect" disabled>PowerShell 열기</button></form>
+<p id="status" role="status">SSH 클라이언트를 준비하고 있어요.</p><main id="terminal" aria-label="Windows PowerShell" hidden></main>
+<script src="vendor/xterm.js"></script><script src="vendor/addon-fit.js"></script><script src="wasm_exec.js"></script><script src="browser-key.js"></script><script src="device.js"></script></body></html>

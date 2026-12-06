@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>강의여백 PowerShell</title><link rel="stylesheet" href="/vendor/xterm.css">
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}body{display:flex;flex-direction:column;background:var(--term-canvas,white);color:var(--term-text,#18201d);font:14px system-ui}
+header{display:flex;gap:12px;align-items:center;padding:6px 10px;border-bottom:1px solid var(--term-line,#e4e8e5);background:var(--term-panel,white);min-height:34px}header span{font-size:12px;color:var(--term-muted,#536159)}
+main{padding:0;min-height:0;flex:1;overflow:hidden}#terminal{height:100%;width:100%;contain:layout paint;touch-action:none;overscroll-behavior:none}
+.xterm,.xterm *{touch-action:none;overscroll-behavior:none}
+.xterm .xterm-screen{clip-path:inset(0)}
+.xterm .xterm-rows{will-change:transform}
+.touch-keys{display:none}
+@media (any-pointer:coarse){
+  .compact .touch-keys{display:grid;flex:none;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:6px;border-top:1px solid var(--term-line,#dbe3df);background:var(--term-panel,#f5f8f6)}
+  .touch-keys button{min-height:44px;min-width:0;padding:0 2px;border:1px solid var(--term-line,#cfdad3);border-radius:7px;background:var(--term-canvas,#fff);color:var(--term-text,#22382c);font:600 clamp(11px,3.2vw,14px) system-ui;touch-action:manipulation}
+  .touch-keys button[aria-pressed="true"]{background:var(--term-selected,#cceadc);border-color:#41755d}
+  .touch-keys button:active{background:var(--term-selected,#e0ede6)}
+  .touch-keys button:disabled{opacity:.5}
+}
+dialog{width:min(92%,360px);padding:12px;border:1px solid var(--term-line,#cfdad3);border-radius:8px;color:inherit}
+dialog textarea{display:block;width:100%;margin:8px 0;font:16px monospace}
+
+body:has(.command-compose){background:transparent;padding:0}
+.command-compose{box-sizing:border-box;width:100%;height:100%;padding:10px 12px;display:flex;flex-direction:column;align-items:stretch;gap:6px;background:var(--background,Canvas);border:0}
+.command-compose textarea{min-height:0;flex:1;resize:none;background:transparent;border:0;outline:0;padding:3px 4px;color:var(--textColor,CanvasText);font:16px/1.45 system-ui}
+.command-compose textarea::placeholder{color:var(--hintColor,GrayText);opacity:1}
+.command-compose button{align-self:flex-end;width:40px;height:40px;border-radius:50%;background:var(--sendBackground,var(--term-selected));color:var(--sendText,var(--term-text));border:0;font-size:22px}
+</style></head><body>
+<header>PowerShell <span role="status" id="status">연결 중…</span><button id="retry" hidden>다시 연결</button></header>
+<main><div id="terminal" aria-label="Windows PowerShell"></div></main>
+<div class="touch-keys" role="group" aria-label="터미널 단축키">
+  <button type="button" data-key="Escape">Esc</button>
+  <button type="button" data-key="Tab">Tab</button>
+  <button type="button" data-mod="ctrl" aria-pressed="false">Ctrl</button>
+  <button type="button" data-key="ArrowUp" aria-label="위 방향키">↑</button>
+  <button type="button" data-mod="shift" aria-pressed="false">Shift</button>
+  <button type="button" id="keyboard">키보드</button>
+  <button type="button" data-mod="alt" aria-pressed="false">Alt</button>
+  <button type="button" id="paste">붙여넣기</button>
+  <button type="button" data-key="ArrowLeft" aria-label="왼쪽 방향키">←</button>
+  <button type="button" data-key="ArrowDown" aria-label="아래 방향키">↓</button>
+  <button type="button" data-key="ArrowRight" aria-label="오른쪽 방향키">→</button>
+  <button type="button" data-key="Enter">Enter</button>
+</div>
+<dialog id="paste-dialog">
+  <form method="dialog">
+    <label>붙여넣을 텍스트<textarea rows="2"></textarea></label>
+    <button value="cancel">취소</button>
+    <button value="paste">붙여넣기</button>
+  </form>
+</dialog>
+<script src="/vendor/xterm.js"></script><script src="/vendor/addon-fit.js"></script><script src="/terminal.js"></script>
+</body></html>

@@ -1,0 +1,59 @@
+[
+  {
+    "id":"subagents","group":"orchestration","label":"임시 하위 에이전트",
+    "guide":"단일 봇과 그룹 멤버가 역할을 지정해 분석·작성·검토 작업을 병렬로 맡깁니다.",
+    "tools":["spawn_subagents"]
+  },
+  {
+    "id": "delegation",
+    "group": "orchestration",
+    "label": "그룹 봇 위임",
+    "guide": "대표 봇이 그룹 멤버에게 작업을 맡기고 여러 답변을 모읍니다."
+  },
+  {
+    "id": "review",
+    "group": "orchestration",
+    "label": "후속 교차 검토",
+    "guide": "위임을 마친 뒤 지정한 멤버가 결과를 다시 검토합니다.",
+    "requires": [
+      "delegation"
+    ]
+  },
+  {
+    "id": "skill-hook",
+    "group": "hooks",
+    "label": "대화 시작 시 스킬 안내",
+    "guide": "응답을 시작할 때 현재 도구로 수행할 수 있는 스킬을 모델에 알려줍니다."
+  },
+  {
+    "id": "team-review",
+    "label": "팀 분담과 교차 검토",
+    "tools": [
+      "delegate_team"
+    ],
+    "guide": "서로 독립적인 질문을 멤버별 jobs로 나눈다. 각 task에 필요한 자료를 포함한다. 교차 검토가 필요하면 reviewer에 멤버 ID를 지정한다. 반환된 개별 답과 검토 결과에서 불일치와 실패를 확인하고 최종 답을 종합한다.",
+    "group": "skills"
+  },
+  {
+    "id": "document-review",
+    "label": "PDF 제작과 지면 검수",
+    "tools": [
+      "document_guide",
+      "make_document",
+      "preview_pdf",
+      "desk_file"
+    ],
+    "guide": "요청한 문서 종류에 맞는 document_guide를 읽는다. 원고를 작성하고 make_document로 조판한다. preview_pdf로 수식이 밀집된 쪽, 표나 그림이 있는 쪽, 마지막 쪽을 확인한다. 잘림이나 누락이 있으면 원고를 고쳐 다시 조판하고 해당 쪽을 재확인한다.",
+    "group": "skills"
+  },
+  {
+    "id": "resume-work",
+    "label": "긴 작업 재개",
+    "tools": [
+      "work_checkpoint",
+      "work_history"
+    ],
+    "guide": "이어달라는 요청이면 work_checkpoint를 읽어 완료 단계, 파일명, 남은 일을 확인한다. 기록이 모호할 때만 work_history로 원래 요청을 확인한다. 실제 결과가 남아 있는지 확인한 뒤 다음 단계부터 진행한다. 긴 작업의 단계가 완료되면 체크포인트를 갱신한다.",
+    "group": "skills"
+  }
+]

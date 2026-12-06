@@ -1,0 +1,2 @@
+import {register} from './desk_bridge.ts';
+export default function(pi){register(pi,{web_panel:'state로 요청 시 선택된 웹 탭과 등록된 웹앱 목록을 읽는다. open_app은 등록 id로 새 탭을 연다. 현재 탭에는 visit(url), back, forward, reload를 요청한다. 이동 기록은 패널 주소창 기준이다. 외부 페이지 내용이나 실행 완료는 확인할 수 없다.',open_browser:'사용자가 웹사이트를 열거나 브라우저에서 보여 달라고 하면 주소가 있으면 url로 외부 HTTPS 주소를 지정하고 빈 탭을 원하면 생략한다. 페이지 열기 요청만 전달하며 내용을 읽거나 로딩을 확인하지 않는다.'})}

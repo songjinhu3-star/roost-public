@@ -1,0 +1,2 @@
+import{createRequire} from"node:module";const require=createRequire(import.meta.url);
+function l(r=0){let t=[],n=[],e=0,i=r>0?"":void 0,f=0;return{append(u){if(i!==void 0){if(f++<r){i+=u;return}n[e++]=i,i=void 0}n[e++]=u,e===8192&&(t.push(n.join("")),e=0)},finish(){return i!==void 0?i:(n.length=e,t.length===0?n.join(""):(e>0&&(t.push(n.join("")),e=0,n.length=0),t.length===1?t[0]:t.join("")))}}}export{l as a};

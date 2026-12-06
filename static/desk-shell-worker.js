@@ -1,0 +1,3 @@
+import {Bash} from './vendor/just-bash-3.6.1/standalone.js';
+let cwd='/work',env={HOME:'/work'};const bash=new Bash({cwd,env,files:{'/work/README.txt':'에이전트 임시 작업 폴더입니다.\n'},commands:['ls','cat','mkdir','touch','cp','mv','rm','rmdir','grep','sort','uniq','head','tail','wc','tr','cut','seq','basename','dirname','find','pwd','echo','printf','date'],executionLimits:{maxCommandCount:1000,maxLoopIterations:1000}});
+onmessage=async({data})=>{try{const r=await bash.exec(data,{cwd,env});env=r.env||env;cwd=env.PWD||cwd;postMessage({text:(r.stdout+r.stderr).slice(0,50000),cwd,code:r.exitCode})}catch(e){postMessage({text:String(e.message).slice(0,500),cwd,code:1})}};
