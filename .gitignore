@@ -46,3 +46,4 @@ VALIDATION.md
 /deploy/device-terminal/config.json
 /deploy/device-terminal/host-pins.json
 /deploy/device-terminal/client.wasm
+/deploy/device-terminal/vendor/

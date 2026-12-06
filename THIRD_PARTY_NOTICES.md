@@ -11,6 +11,6 @@ These notices apply to bundled components, not to original application code. Pre
 | DS-Bot character assets | https://github.com/Fei-Craft/DS-Bot | [Apache-2.0](static/ds-bot-characters/LICENSE) |
 | just-bash 3.6.1 | https://github.com/vercel-labs/just-bash | [Apache-2.0](static/vendor/just-bash-3.6.1/LICENSE) |
 | xterm.js and fit addon | https://github.com/xtermjs/xterm.js | [MIT](desktop-windows/terminal/vendor/LICENSE) |
-| Go browser WASM runtime | https://go.dev/ | [BSD-style license](deploy/device-terminal/LICENSE.go) |
+| Go browser WASM runtime | https://go.dev/ | [BSD-style license](deploy/device-terminal/LICENSE-go.txt) |
 
 Python, npm and Go dependencies installed separately retain their upstream licenses. This file is not a replacement for their package notices or a blanket license for the project.
